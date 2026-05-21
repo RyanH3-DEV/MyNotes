@@ -7,75 +7,81 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 
-// J'utilise ComponentActivity car c'est ce qui était configuré par défaut dans mon projet
 class MainActivity : ComponentActivity() {
 
     companion object {
         private const val TAG = "TP02"
+        private const val KEY_MESSAGE = "result_message"
     }
 
-    private lateinit var textHomeMessage: TextView
-    private lateinit var textCounter: TextView
-    private lateinit var buttonStart: Button
-    private lateinit var buttonReset: Button
-
-    private var clickCount = 0
+    private lateinit var resultTextView: TextView
+    private lateinit var showMessageButton: Button
+    private lateinit var showInfoButton: Button
+    private lateinit var clearButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // C'est cette ligne qui fait le pont entre Kotlin et mon fichier XML
         setContentView(R.layout.activity_main)
 
-        // Je relie les éléments graphiques aux variables Kotlin
-        textHomeMessage = findViewById(R.id.textHomeMessage)
-        textCounter = findViewById(R.id.textCounter)
-        buttonStart = findViewById(R.id.buttonStart)
-        buttonReset = findViewById(R.id.buttonReset)
+        resultTextView = findViewById(R.id.resultTextView)
+        showMessageButton = findViewById(R.id.showMessageButton)
+        showInfoButton = findViewById(R.id.showInfoButton)
+        clearButton = findViewById(R.id.clearButton)
 
-        updateCounterDisplay()
-
-        buttonStart.setOnClickListener {
-            onStartButtonClicked()
+        if (savedInstanceState != null) {
+            resultTextView.text = savedInstanceState.getString(KEY_MESSAGE, "Aucun message affiché pour le moment.")
         }
 
-        buttonReset.setOnClickListener {
-            onResetButtonClicked()
+        showMessageButton.setOnClickListener {
+            onShowMessageClicked()
         }
 
-        Log.d(TAG, "MainActivity créée")
+        showInfoButton.setOnClickListener {
+            onShowInfoClicked()
+        }
+
+        clearButton.setOnClickListener {
+            onClearClicked()
+        }
+
+        Log.d(TAG, "onCreate appelé")
     }
 
-    private fun onStartButtonClicked() {
-        clickCount++
-        textHomeMessage.text = getString(R.string.home_success_message)
-        updateCounterDisplay()
-
-        Toast.makeText(
-            this,
-            getString(R.string.toast_button_clicked),
-            Toast.LENGTH_SHORT
-        ).show()
-
-        Log.d(TAG, "Bouton Commencer cliqué - Compteur : $clickCount")
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_MESSAGE, resultTextView.text.toString())
     }
 
-    private fun onResetButtonClicked() {
-        clickCount = 0
-        textHomeMessage.text = getString(R.string.home_initial_message)
-        updateCounterDisplay()
-
-        Toast.makeText(
-            this,
-            getString(R.string.toast_button_reset),
-            Toast.LENGTH_SHORT
-        ).show()
-
-        Log.d(TAG, "Bouton Réinitialiser cliqué - Compteur remis à zéro")
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "onStart appelé")
     }
 
-    private fun updateCounterDisplay() {
-        // J'utilise le formatage de la chaîne strings.xml pour injecter le nombre de clics
-        textCounter.text = getString(R.string.text_counter, clickCount)
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG, "onResume appelé")
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Log.d(TAG, "onPause appelé")
+    }
+
+    private fun onShowMessageClicked() {
+        resultTextView.text = "Bravo, le premier bouton fonctionne !"
+        Toast.makeText(this, "Action effectuée", Toast.LENGTH_SHORT).show()
+        Log.d(TAG, "Bouton Afficher un message cliqué")
+    }
+
+    private fun onShowInfoClicked() {
+        resultTextView.text = "Application : TP03\nDéveloppeur : Ryan\nLangage : Kotlin\nVersion : 1.0"
+        Toast.makeText(this, "Informations affichées", Toast.LENGTH_SHORT).show()
+        Log.d(TAG, "Bouton Afficher les informations cliqué")
+    }
+
+    private fun onClearClicked() {
+        resultTextView.text = "Aucun message affiché pour le moment."
+        Toast.makeText(this, "Affichage réinitialisé", Toast.LENGTH_SHORT).show()
+        Log.d(TAG, "Bouton Réinitialiser cliqué")
     }
 }

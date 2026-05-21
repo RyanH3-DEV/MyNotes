@@ -19,6 +19,12 @@
         android:textStyle="bold"
         android:gravity="center" />
 
+    <ImageView
+        android:id="@+id/imageView2"
+        android:layout_width="match_parent"
+        android:layout_height="211dp"
+        android:src="@drawable/img1_wallspic_com_automne_dore_foret_feuille_feuilles_caduques_la_couleur_des_feuilles_dautomne_3456x2304" />
+
     <TextView
         android:id="@+id/textHomeSubtitle"
         android:layout_width="match_parent"
@@ -29,8 +35,9 @@
         android:gravity="center"
         android:layout_marginTop="12dp" />
 
+    <!-- ✅ Renommé : textHomeMessage → resultTextView -->
     <TextView
-        android:id="@+id/textHomeMessage"
+        android:id="@+id/resultTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/home_initial_message"
@@ -39,26 +46,25 @@
         android:gravity="center"
         android:layout_marginTop="32dp" />
 
-    <TextView
-        android:id="@+id/textCounter"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/text_counter"
-        android:textColor="@color/primary_dark"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginTop="16dp" />
-
+    <!-- ✅ Renommé : buttonStart → showMessageButton -->
     <Button
-        android:id="@+id/buttonStart"
+        android:id="@+id/showMessageButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/button_start"
         android:layout_marginTop="28dp" />
 
+    <!-- ✅ Nouveau bouton ajouté -->
     <Button
-        android:id="@+id/buttonReset"
+        android:id="@+id/showInfoButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Afficher les informations"
+        android:layout_marginTop="12dp" />
+
+    <!-- ✅ Renommé : buttonReset → clearButton -->
+    <Button
+        android:id="@+id/clearButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/button_reset"
